@@ -18,12 +18,7 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-if not GROQ_API_KEY:
-    try:
-        GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
-    except (KeyError, FileNotFoundError):
-        st.error("Groq API key not configured.")
-        st.stop()
+
 # 2. Streamlit UI
 
 st.set_page_config(
@@ -106,10 +101,10 @@ if uploaded_file is not None:
         # 11. Create LLM
 
         llm = ChatGroq(
-    model="openai/gpt-oss-20b",
-    temperature=0.1,
-    groq_api_key=GROQ_API_KEY
-)
+            #model="llama-3.1-8b-instant",
+            model = "openai/gpt-oss-20b",
+            temperature=0.1
+        )
 
 
         # 12. Prompt
@@ -149,7 +144,6 @@ if uploaded_file is not None:
 
         # 15. Display retrieved chunks
 
-        
         with st.expander("View Retrieved Context"):
 
             for i, doc in enumerate(retrieved_docs):
@@ -160,9 +154,6 @@ if uploaded_file is not None:
 
                 st.write(doc.page_content)
 
-                page = doc.metadata.get("page")
-
                 st.write(
-                    f"Page: {page + 1 if isinstance(page, int) else 'Unknown'}"
+                    f"Page: {doc.metadata.get('page', 'Unknown') + 1}"
                 )
-    
