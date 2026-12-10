@@ -149,6 +149,7 @@ if uploaded_file is not None:
 
         # 15. Display retrieved chunks
 
+        
         with st.expander("View Retrieved Context"):
 
             for i, doc in enumerate(retrieved_docs):
@@ -159,8 +160,8 @@ if uploaded_file is not None:
 
                 st.write(doc.page_content)
 
-               page = doc.metadata.get("page")
+                page = doc.metadata.get("page")
 
-st.write(
-    f"Page: {page + 1 if isinstance(page, int) else 'Unknown'}"
-)
+                st.write(
+                    f"Page: {page + 1 if isinstance(page, int) else 'Unknown'}"
+                )
